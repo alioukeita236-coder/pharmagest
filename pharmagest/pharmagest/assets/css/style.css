@@ -1,0 +1,575 @@
+/* =========================================================
+   1. VARIABLES DE COULEURS (Dominante Vert Pharmacie, Blanc & Bleu)
+   ========================================================= */
+:root {
+    --vert-principal: #1b8a4b;
+    --vert-fonce: #116134;
+    --vert-moyen: #26a65b;
+    --vert-clair: #e8f6ee;
+    --vert-tres-clair: #f3fbf6;
+
+    --bleu-accent: #1976d2;
+    --bleu-fonce: #0d47a1;
+    --bleu-clair: #e3f2fd;
+
+    --blanc: #ffffff;
+    --fond-page: #f2f7f4;
+    --texte: #1e293b;
+    --texte-leger: #64748b;
+    --bordure: #cfe3d7;
+
+    --rouge: #c62828;
+    --rouge-clair: #ffebee;
+    --orange: #ef6c00;
+    --orange-clair: #fff3e0;
+
+    --rayon: 9px;
+    --ombre: 0 2px 10px rgba(17, 97, 52, 0.07);
+}
+
+/* =========================================================
+   2. RÉINITIALISATION ET BASE COMMUNE
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--fond-page);
+    color: var(--texte);
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+a {
+    color: var(--vert-principal);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   3. STRUCTURE GLOBALE (Header, Sidebar, Contenu, Footer)
+   ========================================================= */
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barre du haut : vert pharmacie profond */
+.topbar {
+    background: linear-gradient(90deg, var(--vert-fonce) 0%, var(--vert-principal) 75%, var(--bleu-accent) 100%);
+    color: var(--blanc);
+    padding: 0 22px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--ombre);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.brand-logo {
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    border-radius: 5px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.9rem;
+}
+
+.btn-menu {
+    display: none;
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--blanc);
+    border: none;
+    border-radius: var(--rayon);
+    padding: 6px 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.btn-logout {
+    background-color: var(--blanc);
+    color: var(--vert-fonce);
+    padding: 6px 13px;
+    border-radius: var(--rayon);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.btn-logout:hover {
+    background-color: var(--vert-clair);
+    text-decoration: none;
+}
+
+/* Zone centrale : sidebar à gauche + contenu à droite */
+.main-layout {
+    display: flex;
+    flex: 1;
+}
+
+/* Menu latéral blanc avec accents verts */
+.sidebar {
+    width: 245px;
+    background-color: var(--blanc);
+    border-right: 1px solid var(--bordure);
+    padding: 16px 0;
+    flex-shrink: 0;
+}
+
+.nav-menu ul {
+    list-style: none;
+}
+
+.nav-section {
+    padding: 15px 18px 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--vert-principal);
+    letter-spacing: 0.7px;
+}
+
+.nav-menu li a {
+    display: block;
+    padding: 9px 18px;
+    color: var(--texte);
+    font-size: 0.92rem;
+    border-left: 4px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-menu li a:hover {
+    background-color: var(--vert-clair);
+    color: var(--vert-fonce);
+    border-left-color: var(--vert-principal);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Zone principale de chaque page */
+.content {
+    flex: 1;
+    padding: 24px;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Pied de page */
+.footer {
+    background-color: var(--blanc);
+    border-top: 1px solid var(--bordure);
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 0.85rem;
+    color: var(--texte-leger);
+}
+
+/* =========================================================
+   4. EN-TÊTES DE PAGE, CARTES ET STATISTIQUES
+   ========================================================= */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    font-size: 1.5rem;
+    color: var(--vert-fonce);
+}
+
+.page-header p {
+    width: 100%;
+    color: var(--texte-leger);
+    font-size: 0.92rem;
+}
+
+.card {
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--ombre);
+}
+
+.card h2 {
+    font-size: 1.15rem;
+    color: var(--vert-fonce);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--vert-clair);
+}
+
+.card h3 {
+    font-size: 1rem;
+    color: var(--vert-principal);
+    margin: 16px 0 10px;
+}
+
+/* Cartes du tableau de bord */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    padding: 18px;
+    border-top: 4px solid var(--vert-principal);
+    box-shadow: var(--ombre);
+}
+
+.stat-card:last-child {
+    border-top-color: var(--bleu-accent);
+}
+
+.stat-card h3 {
+    font-size: 0.86rem;
+    color: var(--texte-leger);
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--vert-fonce);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 0.82rem;
+    color: var(--texte-leger);
+}
+
+/* Grille des alertes sur le dashboard */
+.alerts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+/* =========================================================
+   5. TABLEAUX ET BADGES
+   ========================================================= */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.table th {
+    background-color: var(--vert-clair);
+    color: var(--vert-fonce);
+    text-align: left;
+    padding: 11px 12px;
+    font-weight: 600;
+    border-bottom: 2px solid var(--vert-principal);
+}
+
+.table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e4efe8;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: var(--vert-tres-clair);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.badge,
+.badge-danger,
+.badge-warning {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* Badge standard en bleu léger pour contraster proprement avec le vert */
+.badge {
+    background-color: var(--bleu-clair);
+    color: var(--bleu-fonce);
+}
+
+.badge-danger {
+    background-color: var(--rouge-clair);
+    color: var(--rouge);
+}
+
+.badge-warning {
+    background-color: var(--orange-clair);
+    color: var(--orange);
+}
+
+.empty-msg {
+    color: var(--texte-leger);
+    font-style: italic;
+}
+
+/* =========================================================
+   6. FORMULAIRES ET BOUTONS (Tous modules)
+   ========================================================= */
+.form .form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--texte);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    font-size: 0.92rem;
+    font-family: inherit;
+    background-color: var(--blanc);
+    color: var(--texte);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--vert-principal);
+    box-shadow: 0 0 0 3px rgba(27, 138, 75, 0.16);
+}
+
+/* Barre de recherche ou filtres sur une ligne */
+.form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.form-inline input,
+.form-inline select {
+    padding: 8px 12px;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    font-size: 0.9rem;
+    min-width: 220px;
+}
+
+/* Lignes multiples (prescriptions, ventes, commandes) */
+.ligne-prescription,
+.ligne-produit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: var(--vert-tres-clair);
+    border-radius: var(--rayon);
+    border: 1px solid var(--bordure);
+}
+
+/* Boutons */
+.btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border: none;
+    border-radius: var(--rayon);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+    opacity: 0.93;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--vert-principal);
+    color: var(--blanc);
+}
+
+.btn-primary:hover {
+    background-color: var(--vert-fonce);
+}
+
+.btn-secondary {
+    background-color: var(--bleu-clair);
+    color: var(--bleu-fonce);
+}
+
+.btn-danger {
+    background-color: var(--rouge);
+    color: var(--blanc);
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 0.82rem;
+}
+
+/* Messages d'alerte */
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--rayon);
+    margin-bottom: 18px;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: var(--vert-clair);
+    color: var(--vert-fonce);
+    border: 1px solid #9fd4b5;
+}
+
+.alert-error {
+    background-color: var(--rouge-clair);
+    color: var(--rouge);
+    border: 1px solid #ef9a9a;
+}
+
+/* =========================================================
+   7. PAGE DE CONNEXION (auth/login.php)
+   ========================================================= */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--vert-clair) 0%, var(--blanc) 55%, var(--bleu-clair) 100%);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--blanc);
+    padding: 30px;
+    border-radius: var(--rayon);
+    box-shadow: 0 10px 28px rgba(17, 97, 52, 0.14);
+    border-top: 5px solid var(--vert-principal);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--vert-fonce);
+    font-size: 1.7rem;
+    margin-bottom: 6px;
+}
+
+.login-box .subtitle {
+    color: var(--texte-leger);
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.login-box .btn-primary {
+    width: 100%;
+    margin-top: 6px;
+}
+
+/* =========================================================
+   8. RESPONSIVE (Mobile / Tablette) & IMPRESSION
+   ========================================================= */
+@media (max-width: 768px) {
+    .btn-menu {
+        display: inline-block;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 62px;
+        left: -260px;
+        height: calc(100vh - 62px);
+        z-index: 99;
+        transition: left 0.2s ease;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .user-info {
+        display: none;
+    }
+}
+
+@media print {
+    .topbar,
+    .sidebar,
+    .footer,
+    .btn,
+    .actions {
+        display: none !important;
+    }
+
+    .content {
+        padding: 0;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
