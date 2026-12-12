@@ -16,6 +16,109 @@ $titrePage = $titrePage ?? 'PharmaGest';
     <title><?= htmlspecialchars($titrePage) ?> - PharmaGest</title>
     <!-- Feuille de style commune (sera complétée en fin de projet) -->
     <link rel="stylesheet" href="<?= $base ?>assets/css/style.css">
+    <style>
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.topbar {
+    flex-shrink: 0;
+    z-index: 20;
+}
+
+.main-layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Sidebar fixe : ne défile pas avec la page ouverte */
+.sidebar,
+aside.sidebar,
+nav.sidebar {
+    height: 100%;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+/* Seule la page ouverte défile (ex: medicaments/liste.php) */
+main.content,
+.contenu {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+/* Barres de défilement fines et discrètes */
+.sidebar::-webkit-scrollbar,
+aside.sidebar::-webkit-scrollbar,
+nav.sidebar::-webkit-scrollbar,
+main.content::-webkit-scrollbar,
+.contenu::-webkit-scrollbar,
+.table-wrap::-webkit-scrollbar,
+.tableau-carte::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+aside.sidebar::-webkit-scrollbar-track,
+nav.sidebar::-webkit-scrollbar-track,
+main.content::-webkit-scrollbar-track,
+.contenu::-webkit-scrollbar-track,
+.table-wrap::-webkit-scrollbar-track,
+.tableau-carte::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+aside.sidebar::-webkit-scrollbar-thumb,
+nav.sidebar::-webkit-scrollbar-thumb,
+main.content::-webkit-scrollbar-thumb,
+.contenu::-webkit-scrollbar-thumb,
+.table-wrap::-webkit-scrollbar-thumb,
+.tableau-carte::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.22);
+    border-radius: 999px;
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb,
+aside.sidebar:hover::-webkit-scrollbar-thumb,
+nav.sidebar:hover::-webkit-scrollbar-thumb,
+main.content:hover::-webkit-scrollbar-thumb,
+.contenu:hover::-webkit-scrollbar-thumb,
+.table-wrap:hover::-webkit-scrollbar-thumb,
+.tableau-carte:hover::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.45);
+}
+
+/* Firefox */
+.sidebar,
+aside.sidebar,
+nav.sidebar,
+main.content,
+.contenu,
+.table-wrap,
+.tableau-carte {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.25) transparent;
+}
+</style>
 </head>
 <body>
 <div class="app-container">

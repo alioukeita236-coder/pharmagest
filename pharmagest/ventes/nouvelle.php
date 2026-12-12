@@ -132,52 +132,240 @@ require_once __DIR__ . '/../includes/header.php';
 require_once __DIR__ . '/../includes/sidebar.php';
 ?>
 
+<style>
+main.content .vente-wrap {
+    max-width: 860px;
+}
+
+main.content h2 {
+    margin: 0 0 18px;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+main.content .alerte-erreur {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+main.content .vente-carte {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+main.content #lignes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+main.content .ligne {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px auto;
+    gap: 14px;
+    align-items: end;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+main.content .champ-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+main.content .ligne label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+main.content .ligne select,
+main.content .ligne input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 0.94rem;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+main.content .ligne select:focus,
+main.content .ligne input[type="number"]:focus {
+    outline: none;
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
+}
+
+main.content .btn-suppr-ligne {
+    padding: 10px 12px;
+    border: 1px solid #fecaca;
+    background: #ffffff;
+    color: #dc2626;
+    border-radius: 7px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+main.content .btn-suppr-ligne:hover:not(:disabled) {
+    background: #fef2f2;
+}
+
+main.content .btn-suppr-ligne:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+main.content .btn-ajouter-ligne {
+    margin-top: 14px;
+    padding: 9px 14px;
+    border: 1px dashed #198754;
+    background: #f0fdf4;
+    color: #157347;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+main.content .btn-ajouter-ligne:hover {
+    background: #dcfce7;
+}
+
+main.content .vente-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+main.content .btn-valider-vente {
+    padding: 11px 20px;
+    background: #198754;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+main.content .btn-valider-vente:hover {
+    background: #157347;
+}
+
+main.content .btn-annuler-vente {
+    padding: 10px 16px;
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+main.content .btn-annuler-vente:hover {
+    background: #f1f5f9;
+}
+
+@media (max-width: 768px) {
+    main.content .ligne {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
 <main class="content">
-    <h2>Enregistrer une nouvelle vente</h2>
+    <div class="vente-wrap">
+        <h2>Enregistrer une nouvelle vente</h2>
 
-    <?php if ($erreur !== ''): ?>
-        <p style="color:red;">
-            <?= htmlspecialchars($erreur) ?>
-        </p>
-    <?php endif; ?>
-
-    <form method="POST">
-        <div id="lignes">
-            <div class="ligne">
-                <label>Médicament :</label>
-
-                <select name="id_medicament[]" required>
-                    <option value="">Choisir un médicament</option>
-
-                    <?php foreach ($medicaments as $m): ?>
-                        <option value="<?= $m['id_medicament'] ?>">
-                            <?= htmlspecialchars($m['nom_medicament']) ?>
-                            - <?= number_format($m['prix_vente'], 2) ?> FCFA
-                            (Stock : <?= $m['quantite_stock'] ?>)
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-
-                <label>Quantité :</label>
-                <input type="number" name="quantite[]" min="1" required>
+        <?php if ($erreur !== ''): ?>
+            <div class="alerte-erreur">
+                <?= htmlspecialchars($erreur) ?>
             </div>
-        </div>
+        <?php endif; ?>
 
-        <button type="button" onclick="ajouterLigne()">
-            + Ajouter un médicament
-        </button>
+        <form method="POST" class="vente-carte">
+            <div id="lignes">
+                <div class="ligne">
+                    <div class="champ-bloc">
+                        <label>Médicament :</label>
+                        <select name="id_medicament[]" required>
+                            <option value="">Choisir un médicament</option>
 
-        <br><br>
+                            <?php foreach ($medicaments as $m): ?>
+                                <option value="<?= $m['id_medicament'] ?>">
+                                    <?= htmlspecialchars($m['nom_medicament']) ?>
+                                    - <?= number_format($m['prix_vente'], 2) ?> FCFA
+                                    (Stock : <?= $m['quantite_stock'] ?>)
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
 
-        <button type="submit">Enregistrer la vente</button>
+                    <div class="champ-bloc">
+                        <label>Quantité :</label>
+                        <input type="number" name="quantite[]" min="1" required>
+                    </div>
 
-        <a href="historique.php">Annuler</a>
-    </form>
+                    <button type="button" class="btn-suppr-ligne" onclick="supprimerLigne(this)" disabled>
+                        Retirer
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" class="btn-ajouter-ligne" onclick="ajouterLigne()">
+                + Ajouter un médicament
+            </button>
+
+            <div class="vente-actions">
+                <button type="submit" class="btn-valider-vente">Enregistrer la vente</button>
+                <a href="historique.php" class="btn-annuler-vente">Annuler</a>
+            </div>
+        </form>
+    </div>
 </main>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
 
 <script>
+function mettreAJourBoutonsSuppression() {
+    const lignes = document.querySelectorAll('#lignes .ligne');
+    lignes.forEach((ligne) => {
+        const btn = ligne.querySelector('.btn-suppr-ligne');
+        if (btn) {
+            btn.disabled = (lignes.length <= 1);
+        }
+    });
+}
+
 function ajouterLigne() {
     const lignes = document.getElementById('lignes');
     const nouvelleLigne = lignes.children[0].cloneNode(true);
@@ -186,5 +374,14 @@ function ajouterLigne() {
     nouvelleLigne.querySelector('input').value = '';
 
     lignes.appendChild(nouvelleLigne);
+    mettreAJourBoutonsSuppression();
+}
+
+function supprimerLigne(bouton) {
+    const lignes = document.querySelectorAll('#lignes .ligne');
+    if (lignes.length > 1) {
+        bouton.closest('.ligne').remove();
+        mettreAJourBoutonsSuppression();
+    }
 }
 </script>
